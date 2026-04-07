@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% set page_title = "Employee Registry" %}
+{% block content %}
+<section class="panel workspace-panel">
+    <div class="panel-head">
+        <div>
+            <h2>Register Employee</h2>
+            <p>Create a new identity with one live capture for face and iris enrollment.</p>
+        </div>
+        <a class="outline-button" href="{{ url_for('attendance_page') }}">Go To Attendance</a>
+    </div>
+
+    <div class="workspace-grid">
+        <form id="register-form" class="form-panel">
+            <label>
+                Full Name
+                <input type="text" id="full_name" placeholder="Enter full name" required>
+            </label>
+            <label>
+                Position
+                <input type="text" id="position" placeholder="Enter position" required>
+            </label>
+            <label>
+                Employee ID
+                <input type="text" id="employee_code" placeholder="Enter employee ID" required>
+            </label>
+            <button type="submit" class="action-button action-button--full">Register Employee</button>
+        </form>
+
+        <div class="camera-panel">
+            <div class="camera-frame">
+                <video id="register-video" autoplay playsinline muted></video>
+                <div class="face-guide" aria-hidden="true"></div>
+            </div>
+            <div class="camera-actions">
+                <button type="button" class="outline-button" data-capture-for="register">Capture Live Photo</button>
+            </div>
+            <p class="camera-hint">Keep the full face visible and eyes open so the iris region can be extracted clearly.</p>
+            <canvas id="register-canvas" hidden></canvas>
+            <img id="register-preview" class="preview" alt="Captured employee preview">
+        </div>
+    </div>
+</section>
+
+<section id="register-result" class="panel result-panel" hidden></section>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title or "AuraID Admin" }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-mark">AI</div>
+                <div>
+                    <strong>AuraID</strong>
+                    <span>Enterprise Security</span>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <p class="sidebar-label">Menu</p>
+                <nav class="sidebar-nav">
+                    <a href="{{ url_for('index') }}" class="{% if request.endpoint == 'index' %}active{% endif %}">Dashboard</a>
+                    <a href="{{ url_for('attendance_page') }}" class="{% if request.endpoint == 'attendance_page' %}active{% endif %}">Access Logs</a>
+                    <a href="{{ url_for('register_page') }}" class="{% if request.endpoint == 'register_page' %}active{% endif %}">Employee Registry</a>
+                </nav>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-avatar">PA</div>
+                <div>
+                    <strong>Prime Admin</strong>
+                    <span>System Operator</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-shell">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">Prime AI ML</p>
+                    <h1>{{ page_title or "Identity Dashboard" }}</h1>
+                </div>
+                <div class="topbar-actions">
+                    <div class="search-shell">
+                        <input type="search" value="{{ search_placeholder or '' }}" placeholder="Search identities, logs, or nodes..." aria-label="Search">
+                    </div>
+                    <a class="action-button" href="{{ url_for('register_page') }}">+ New Identity</a>
+                </div>
+            </header>
+
+            {% if not face_ready %}
+            <div class="panel alert-panel">
+                Biometric engine is not ready. Install the required packages and configure OSIRIS or OpenCV support before testing.
+            </div>
+            {% elif biometric_status %}
+            <div class="panel status-panel">
+                {{ biometric_status }}
+            </div>
+            {% endif %}
+
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% set page_title = "Access Logs" %}
+{% block content %}
+<section class="panel workspace-panel">
+    <div class="panel-head">
+        <div>
+            <h2>Verify Attendance</h2>
+            <p>Biometric recognition runs automatically. First match marks IN, second match marks OUT for the same day.</p>
+        </div>
+        <a class="outline-button" href="{{ url_for('register_page') }}">Register Employee</a>
+    </div>
+
+    <div class="workspace-grid">
+        <div class="camera-panel">
+            <div class="camera-frame camera-frame--live">
+                <video id="attendance-video" autoplay playsinline muted></video>
+                <div class="face-guide" aria-hidden="true"></div>
+            </div>
+            <canvas id="attendance-canvas" hidden></canvas>
+            <p class="camera-hint">Stand inside the scan frame, look straight at the camera, and keep the eyes visible for iris matching.</p>
+            <img id="attendance-preview" class="preview" alt="Attendance verification preview">
+        </div>
+
+        <div id="attendance-result" class="panel result-panel live-result">
+            <h3>Waiting For Verification</h3>
+            <p>When the biometric engine finds a match, the employee profile with today's IN and OUT time will appear here.</p>
+        </div>
+    </div>
+</section>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+{% endblock %}

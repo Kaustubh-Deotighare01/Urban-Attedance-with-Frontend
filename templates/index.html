@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+{% set page_title = "Admin Dashboard" %}
+{% block content %}
+<section class="dashboard-grid">
+    <article class="panel live-panel">
+        <div class="panel-kicker">Live Feed</div>
+        <div class="live-identity">
+            {% if employee_profiles %}
+            <img src="{{ url_for('static', filename=employee_profiles[0].photo_path) }}" alt="{{ employee_profiles[0].full_name }}">
+            <div class="scan-frame" aria-hidden="true"></div>
+            <p class="node-tag">NODE_Alpha_01</p>
+            {% else %}
+            <div class="avatar-fallback">AI</div>
+            <div class="scan-frame" aria-hidden="true"></div>
+            <p class="node-tag">NODE_Standby</p>
+            {% endif %}
+        </div>
+        <h2>Authenticating...</h2>
+        <p>Matching vectors against attendance database in real time.</p>
+        <div class="confidence-row">
+            <div class="confidence-bar"><span></span></div>
+            <strong>78% Confidence</strong>
+        </div>
+    </article>
+
+    <article class="panel chart-panel">
+        <div class="panel-head">
+            <div>
+                <h2>Authentication Traffic</h2>
+                <p>Hourly biometric validation activity for the last 7 hours.</p>
+            </div>
+            <div class="range-tabs">
+                <span class="active">1H</span>
+                <span>24H</span>
+                <span>7D</span>
+            </div>
+        </div>
+        <div class="chart-shell">
+            <svg viewBox="0 0 660 260" class="traffic-chart" aria-label="Traffic chart">
+                <polyline points="{{ traffic_chart.polyline }}" class="traffic-line"></polyline>
+            </svg>
+            <div class="chart-labels">
+                {% for label in traffic_chart.labels %}
+                <span>{{ label }}</span>
+                {% endfor %}
+            </div>
+        </div>
+    </article>
+
+    <div class="stats-row">
+        <article class="panel stat-card success">
+            <span class="stat-dot"></span>
+            <div>
+                <strong>{{ employee_count }}</strong>
+                <p>Registered Employees</p>
+            </div>
+        </article>
+        <article class="panel stat-card">
+            <span class="stat-dot blue"></span>
+            <div>
+                <strong>{{ today_in_count }}</strong>
+                <p>Today IN</p>
+            </div>
+        </article>
+        <article class="panel stat-card warning">
+            <span class="stat-dot orange"></span>
+            <div>
+                <strong>{{ today_out_count }}</strong>
+                <p>Today OUT</p>
+            </div>
+        </article>
+        <article class="panel stat-card">
+            <span class="stat-dot cyan"></span>
+            <div>
+                <strong>{{ attendance_count }}</strong>
+                <p>Total Logs</p>
+            </div>
+        </article>
+    </div>
+
+    <article class="panel logs-panel">
+        <div class="panel-head">
+            <div>
+                <h2>Recent Access Logs</h2>
+                <p>Latest attendance events from the recognition engine.</p>
+            </div>
+        </div>
+
+        {% if recent_logs %}
+        <div class="log-table">
+            <div class="log-table-head">
+                <span>Identity</span>
+                <span>Position</span>
+                <span>Status</span>
+                <span>Time</span>
+            </div>
+            {% for row in recent_logs %}
+            <div class="log-row">
+                <div class="identity-cell">
+                    <img src="{{ url_for('static', filename=row.photo_path) }}" alt="{{ row.full_name }}">
+                    <div>
+                        <strong>{{ row.full_name }}</strong>
+                        <p>ID: {{ row.employee_code }}</p>
+                    </div>
+                </div>
+                <span>{{ row.position }}</span>
+                <span class="status-pill {{ 'ok' if row.status == 'IN' else 'warn' }}">{{ row.status }}</span>
+                <span>{{ row.marked_at_display }}</span>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="empty-copy">No attendance logs yet. Open the attendance page to start collecting entries.</p>
+        {% endif %}
+    </article>
+
+    <article class="panel employee-panel">
+        <div class="panel-head">
+            <div>
+                <h2>Employee Profiles</h2>
+                <p>Each profile shows today's in and out time.</p>
+            </div>
+        </div>
+
+        {% if employee_profiles %}
+        <div class="employee-grid">
+            {% for employee in employee_profiles %}
+            <div class="employee-profile-card">
+                <div class="employee-profile-head">
+                    <img src="{{ url_for('static', filename=employee.photo_path) }}" alt="{{ employee.full_name }}">
+                    <div>
+                        <strong>{{ employee.full_name }}</strong>
+                        <p>{{ employee.position }}</p>
+                        <span>{{ employee.employee_code }}</span>
+                    </div>
+                </div>
+                <div class="employee-card-actions">
+                    <button
+                        type="button"
+                        class="danger-button"
+                        data-delete-employee="{{ employee.id }}"
+                        data-employee-name="{{ employee.full_name }}"
+                    >
+                        Delete Employee
+                    </button>
+                </div>
+                <div class="time-grid">
+                    <div>
+                        <label>In Time</label>
+                        <strong>{{ employee.in_time_display or "--" }}</strong>
+                    </div>
+                    <div>
+                        <label>Out Time</label>
+                        <strong>{{ employee.out_time_display or "--" }}</strong>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="empty-copy">No employee profiles yet. Register the first employee to populate the admin panel.</p>
+        {% endif %}
+    </article>
+</section>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+{% endblock %}
