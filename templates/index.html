@@ -2,25 +2,41 @@
 {% set page_title = "Admin Dashboard" %}
 {% block content %}
 <section class="dashboard-grid">
-    <article class="panel live-panel">
-        <div class="panel-kicker">Live Feed</div>
-        <div class="live-identity">
-            {% if employee_profiles %}
-            <img src="{{ url_for('static', filename=employee_profiles[0].photo_path) }}" alt="{{ employee_profiles[0].full_name }}">
-            <div class="scan-frame" aria-hidden="true"></div>
-            <p class="node-tag">NODE_Alpha_01</p>
-            {% else %}
-            <div class="avatar-fallback">AI</div>
-            <div class="scan-frame" aria-hidden="true"></div>
-            <p class="node-tag">NODE_Standby</p>
-            {% endif %}
+    <article class="panel monthly-panel" style="overflow-y: auto; max-height: 480px; position: relative;">
+        <div class="panel-head" style="position: sticky; top: -32px; background: var(--panel); padding-top: 32px; padding-bottom: 12px; margin-top: -32px; backdrop-filter: blur(10px); z-index: 10; border-bottom: 1px solid var(--line); justify-content: center; text-align: center; display: block;">
+            <div>
+                <h2>Monthly Attendance</h2>
+                <p>Present and absent counts for this month.</p>
+            </div>
         </div>
-        <h2>Authenticating...</h2>
-        <p>Matching vectors against attendance database in real time.</p>
-        <div class="confidence-row">
-            <div class="confidence-bar"><span></span></div>
-            <strong>78% Confidence</strong>
+        {% if employee_profiles %}
+        <div class="attendance-list" style="display: grid; gap: 14px; margin-top: 20px;">
+            {% for employee in employee_profiles %}
+            <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); padding: 18px; border-radius: 20px; display: flex; justify-content: space-between; align-items: center; transition: 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.06)'" onmouseout="this.style.background='rgba(255,255,255,0.03)'">
+                <div style="display: flex; gap: 14px; align-items: center;">
+                    <img src="{{ url_for('static', path=employee.photo_path) }}" alt="{{ employee.full_name }}" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255,255,255,0.1); box-shadow: 0 4px 12px rgba(0,0,0,0.3);">
+                    <div>
+                        <strong style="display: block; font-size: 16px; color: var(--text);">{{ employee.full_name }}</strong>
+                        <span style="font-size: 13px; font-weight: 500; color: var(--cyan);">{{ employee.position }}</span>
+                        <span style="font-size: 11px; font-weight: 600; color: white; margin-left: 6px; background: rgba(0,0,0,0.5); padding: 3px 8px; border-radius: 6px;">ID: {{ employee.employee_code }}</span>
+                    </div>
+                </div>
+                <div style="text-align: right; display: flex; gap: 20px;">
+                    <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.2); padding: 10px 14px; border-radius: 12px; text-align: center; min-width: 70px;">
+                        <span style="display: block; font-size: 11px; font-weight: 700; color: var(--green); text-transform: uppercase;">Present</span>
+                        <strong style="display: block; font-size: 20px; font-weight: 800; color: var(--green); margin-top: 2px;">{{ employee.days_present }}</strong>
+                    </div>
+                    <div style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.2); padding: 10px 14px; border-radius: 12px; text-align: center; min-width: 70px;">
+                        <span style="display: block; font-size: 11px; font-weight: 700; color: var(--danger); text-transform: uppercase;">Absent</span>
+                        <strong style="display: block; font-size: 20px; font-weight: 800; color: var(--danger); margin-top: 2px;">{{ employee.days_absent }}</strong>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
         </div>
+        {% else %}
+        <p class="empty-copy">No employees registered yet.</p>
+        {% endif %}
     </article>
 
     <article class="panel chart-panel">
@@ -97,7 +113,7 @@
             {% for row in recent_logs %}
             <div class="log-row">
                 <div class="identity-cell">
-                    <img src="{{ url_for('static', filename=row.photo_path) }}" alt="{{ row.full_name }}">
+                    <img src="{{ url_for('static', path=row.photo_path) }}" alt="{{ row.full_name }}">
                     <div>
                         <strong>{{ row.full_name }}</strong>
                         <p>ID: {{ row.employee_code }}</p>
@@ -126,12 +142,18 @@
         <div class="employee-grid">
             {% for employee in employee_profiles %}
             <div class="employee-profile-card">
-                <div class="employee-profile-head">
-                    <img src="{{ url_for('static', filename=employee.photo_path) }}" alt="{{ employee.full_name }}">
-                    <div>
-                        <strong>{{ employee.full_name }}</strong>
-                        <p>{{ employee.position }}</p>
-                        <span>{{ employee.employee_code }}</span>
+                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                    <div class="employee-profile-head">
+                        <img src="{{ url_for('static', path=employee.photo_path) }}" alt="{{ employee.full_name }}">
+                        <div>
+                            <strong>{{ employee.full_name }}</strong>
+                            <p>{{ employee.position }}</p>
+                            <span>{{ employee.employee_code }}</span>
+                        </div>
+                    </div>
+                    <div style="background: rgba(79, 70, 229, 0.1); padding: 8px 12px; border-radius: 12px; text-align: center; border: 1px solid rgba(79, 70, 229, 0.2);">
+                        <span style="display: block; font-size: 10px; font-weight: 700; color: var(--primary); text-transform: uppercase; margin:0; padding:0; background: transparent;">Days Present</span>
+                        <strong style="font-size: 22px; color: var(--primary); display: block; line-height: 1; margin-top: 4px;">{{ employee.days_present }}</strong>
                     </div>
                 </div>
                 <div class="employee-card-actions">
@@ -162,5 +184,5 @@
         {% endif %}
     </article>
 </section>
-<script src="{{ url_for('static', filename='app.js') }}"></script>
+<script src="{{ url_for('static', path='app.js') }}"></script>
 {% endblock %}

@@ -10,6 +10,7 @@
         <a class="outline-button" href="{{ url_for('attendance_page') }}">Go To Attendance</a>
     </div>
 
+    <section id="register-result" class="panel result-panel" style="margin-bottom: 24px;" hidden></section>
     <div class="workspace-grid">
         <form id="register-form" class="form-panel">
             <label>
@@ -42,7 +43,6 @@
     </div>
 </section>
 
-<section id="register-result" class="panel result-panel" hidden></section>
 
-<script src="{{ url_for('static', filename='app.js') }}"></script>
+<script src="{{ url_for('static', path='app.js') }}"></script>
 {% endblock %}

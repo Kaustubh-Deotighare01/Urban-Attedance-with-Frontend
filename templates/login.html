@@ -1,0 +1,21 @@
+{% extends 'kiosk_base.html' %}
+{% set title = 'Admin Login' %}
+{% block content %}
+<div class="panel" style="max-width: 400px; margin: 0 auto; padding: 32px;">
+    {% if error %}
+    <div class="alert-panel" style="margin-bottom: 20px; font-size: 14px; text-align: center; border-radius: 12px; padding: 12px;">{{ error }}</div>
+    {% endif %}
+    <h2 style="margin-bottom: 24px; text-align: center;">Admin Login</h2>
+    <form action="/login" method="POST" class="form-panel">
+        <label>
+            Username
+            <input type="text" name="username" required autocomplete="username">
+        </label>
+        <label>
+            Password
+            <input type="password" name="password" required autocomplete="current-password">
+        </label>
+        <button type="submit" class="action-button action-button--full" style="margin-top: 10px;">Secure Login</button>
+    </form>
+</div>
+{% endblock %}

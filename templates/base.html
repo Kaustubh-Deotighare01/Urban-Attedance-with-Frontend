@@ -3,43 +3,47 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ title or "AuraID Admin" }}</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <title>{{ title or "Urban Attendance Admin" }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='styles.css') }}?v=2.1">
 </head>
 <body>
     <div class="app-shell">
         <aside class="sidebar">
-            <div class="brand">
-                <div class="brand-mark">AI</div>
-                <div>
-                    <strong>AuraID</strong>
-                    <span>Enterprise Security</span>
+            <div>
+                <div class="brand">
+                    <div class="brand-mark">AI</div>
+                    <div>
+                        <strong>Urban Attendance</strong>
+                        <span>Enterprise Security</span>
+                    </div>
                 </div>
-            </div>
 
-            <div class="sidebar-section">
-                <p class="sidebar-label">Menu</p>
-                <nav class="sidebar-nav">
-                    <a href="{{ url_for('index') }}" class="{% if request.endpoint == 'index' %}active{% endif %}">Dashboard</a>
-                    <a href="{{ url_for('attendance_page') }}" class="{% if request.endpoint == 'attendance_page' %}active{% endif %}">Access Logs</a>
-                    <a href="{{ url_for('register_page') }}" class="{% if request.endpoint == 'register_page' %}active{% endif %}">Employee Registry</a>
-                </nav>
+                <div class="sidebar-section" style="margin-top: 32px;">
+                    <p class="sidebar-label">Menu</p>
+                    <nav class="sidebar-nav">
+                        <a href="{{ url_for('admin_dashboard') }}" class="{% if request.url.path == '/admin' %}active{% endif %}">Dashboard</a>
+                        <a href="{{ url_for('register_page') }}" class="{% if request.url.path == '/admin/register' %}active{% endif %}">Employee Registry</a>
+                    </nav>
+                </div>
             </div>
 
             <div class="sidebar-footer">
-                <div class="sidebar-avatar">PA</div>
-                <div>
-                    <strong>Prime Admin</strong>
-                    <span>System Operator</span>
+                <div style="display: flex; gap: 14px; align-items: center; flex: 1;">
+                    <div class="sidebar-avatar">PA</div>
+                    <div>
+                        <strong>Prime Admin</strong>
+                        <span>System Operator</span>
+                    </div>
                 </div>
+                <a href="/logout" style="color: var(--danger); font-size: 14px; text-decoration: none; font-weight: 600;" title="Logout">✕</a>
             </div>
         </aside>
 
         <main class="main-shell">
             <header class="topbar">
                 <div>
-                    <p class="eyebrow">Prime AI ML</p>
-                    <h1>{{ page_title or "Identity Dashboard" }}</h1>
+                    <p class="eyebrow">Urban Attendance</p>
+                    <h1>{{ page_title or "Urban Attendance Admin" }}</h1>
                 </div>
                 <div class="topbar-actions">
                     <div class="search-shell">
@@ -49,15 +53,7 @@
                 </div>
             </header>
 
-            {% if not face_ready %}
-            <div class="panel alert-panel">
-                Biometric engine is not ready. Install the required packages and configure OSIRIS or OpenCV support before testing.
-            </div>
-            {% elif biometric_status %}
-            <div class="panel status-panel">
-                {{ biometric_status }}
-            </div>
-            {% endif %}
+
 
             {% block content %}{% endblock %}
         </main>

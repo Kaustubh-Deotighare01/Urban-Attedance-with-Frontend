@@ -1,4 +1,4 @@
-{% extends "base.html" %}
+{% extends "kiosk_base.html" %}
 {% set page_title = "Access Logs" %}
 {% block content %}
 <section class="panel workspace-panel">
@@ -7,7 +7,7 @@
             <h2>Verify Attendance</h2>
             <p>Biometric recognition runs automatically. First match marks IN, second match marks OUT for the same day.</p>
         </div>
-        <a class="outline-button" href="{{ url_for('register_page') }}">Register Employee</a>
+        <a class="outline-button" href="/login">Admin Login</a>
     </div>
 
     <div class="workspace-grid">
@@ -28,5 +28,5 @@
     </div>
 </section>
 
-<script src="{{ url_for('static', filename='app.js') }}"></script>
+<script src="{{ url_for('static', path='app.js') }}"></script>
 {% endblock %}

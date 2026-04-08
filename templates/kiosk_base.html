@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title or "Urban Attendance Employee Kiosk" }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='styles.css') }}?v=2.2">
+    <style>
+        .kiosk-shell {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 40px;
+        }
+        .kiosk-container {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .kiosk-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .kiosk-brand-mark {
+            width: 64px; height: 64px; display: grid; place-items: center;
+            border-radius: 18px; color: white; font-weight: 800; font-size: 24px;
+            background: linear-gradient(135deg, var(--primary), var(--cyan));
+            box-shadow: 0 0 30px var(--primary-glow);
+            margin: 0 auto 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="kiosk-shell">
+        <div class="kiosk-container">
+            <header class="kiosk-header">
+                <div class="kiosk-brand-mark">AI</div>
+                <h1>Urban Attendance Scanner</h1>
+                <p class="eyebrow" style="margin-top: 10px;">Face Identity Station</p>
+            </header>
+
+
+
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+</body>
+</html>

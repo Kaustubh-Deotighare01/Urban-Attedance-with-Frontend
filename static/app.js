@@ -66,16 +66,8 @@ function renderRegisterResult(result) {
     }
 
     panel.innerHTML = `
-        <div class="verified-mark">REGISTERED</div>
-        <div class="employee-card" style="margin-top: 18px;">
-            <img src="/static/${result.employee.photo_path}" alt="${result.employee.full_name}">
-            <div class="employee-meta">
-                <strong>${result.employee.full_name}</strong>
-                <span>Auto Increment ID: ${result.employee.id}</span>
-                <span>Employee ID: ${result.employee.employee_code}</span>
-                <span>Position: ${result.employee.position}</span>
-                <span>Biometric Method: ${result.employee.biometric_method || "face"}</span>
-            </div>
+        <div class="status-panel" style="font-size: 18px; font-weight: bold; text-align: center; margin: 0; color: #10b981; border-color: rgba(16,185,129,0.3); background: rgba(16,185,129,0.1);">
+            employee registered sucessfull
         </div>
     `;
 }
@@ -223,6 +215,11 @@ if (registerForm) {
         renderRegisterResult(result);
         if (result.ok) {
             registerForm.reset();
+            const preview = document.getElementById("register-preview");
+            if (preview) {
+                preview.classList.remove("show");
+                preview.src = "";
+            }
         }
     });
 }
