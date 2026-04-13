@@ -123,3 +123,4 @@ Because OSIRIS deployment varies by machine, this app uses the `OSIRIS_MATCH_COM
 - face photos are stored in `static/employee_photos/`
 - iris crops are stored in `static/iris_photos/`
 - if `face_recognition` is unavailable, the app can still run in iris mode if OpenCV is installed
+# Urban-Attedance-with-Frontend
